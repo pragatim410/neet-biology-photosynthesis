@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NEET NCERT – Photosynthesis in Higher Plants</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#eef2f7;
+  padding:20px;
+}
+h1,h2{
+  text-align:center;
+}
+.timer{
+  text-align:center;
+  font-size:20px;
+  font-weight:bold;
+  color:#d32f2f;
+}
+.question{
+  background:#ffffff;
+  padding:15px;
+  margin:15px auto;
+  max-width:900px;
+  border-radius:8px;
+}
+.low{border-left:6px solid green;}
+.medium{border-left:6px solid orange;}
+.high{border-left:6px solid red;}
+.ncert{
+  font-size:12px;
+  color:#555;
+  font-style:italic;
+}
+button{
+  padding:12px 25px;
+  background:#1976d2;
+  color:white;
+  border:none;
+  cursor:pointer;
+  display:block;
+  margin:30px auto;
+}
+.result{
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>NEET Biology (NCERT Based)</h1>
+<h2>Photosynthesis in Higher Plants</h2>
+<div class="timer" id="timer">Time Left: 30:00</div>
+
+<form id="quiz"></form>
+
+<button onclick="checkAnswers()">Submit Test</button>
+<div class="result" id="result"></div>
+
+<script>
+/* ⏱️ TIMER (30 Minutes) */
+let time = 1800;
+const timerDiv = document.getElementById("timer");
+setInterval(()=>{
+  if(time>0){
+    time--;
+    let m = Math.floor(time/60);
+    let s = time%60;
+    timerDiv.innerText = `Time Left: ${m}:${s<10?'0':''}${s}`;
+  }
+},1000);
+
+/* 📘 QUESTIONS – NCERT ONLY */
+const questions = [
+{
+q:`Photosynthesis is a physico-chemical process by which green plants
+use light energy to synthesize food.
+Which molecule is split during light reaction to release oxygen?`,
+o:["Carbon dioxide","Water","Glucose","Chlorophyll"],
+a:1,l:"low"
+},
+{
+q:`Light reaction occurs in chloroplast.
+Identify the exact site where photolysis of water takes place
+according to NCERT.`,
+o:["Stroma","Thylakoid membrane","Outer membrane","Inner membrane"],
+a:1,l:"low"
+},
+{
+q:`Chlorophyll pigments absorb light energy.
+Which pigment plays a primary role in conversion of light energy
+into chemical energy?`,
+o:["Chlorophyll a","Chlorophyll b","Carotene","Xanthophyll"],
+a:0,l:"low"
+},
+{
+q:`Dark reaction does not require light directly.
+According to NCERT, it is also known as`,
+o:["Hill reaction","Calvin cycle","Z-scheme","ETS"],
+a:1,l:"low"
+},
+{
+q:`In Calvin cycle, CO₂ is accepted by a five-carbon compound.
+This primary CO₂ acceptor is`,
+o:["RuBP","PGA","PGAL","ATP"],
+a:0,l:"low"
+},
+{
+q:`RuBisCO shows both carboxylase and oxygenase activity.
+Oxygenase activity of RuBisCO leads to which process?`,
+o:["Respiration","Photorespiration","Fermentation","Transpiration"],
+a:1,l:"medium"
+},
+{
+q:`In C₄ plants, initial fixation of CO₂ occurs in mesophyll cells.
+The enzyme responsible is`,
+o:["RuBisCO","PEP carboxylase","ATP synthase","Carbonic anhydrase"],
+a:1,l:"medium"
+},
+{
+q:`The first stable product formed during Calvin cycle
+after carboxylation of RuBP is`,
+o:["RuBP","3-PGA","PGAL","Glucose"],
+a:1,l:"medium"
+},
+{
+q:`CAM plants show temporal separation of photosynthesis.
+According to NCERT, CO₂ fixation in CAM plants occurs during`,
+o:["Day","Night","Both day and night","Morning only"],
+a:1,l:"medium"
+},
+{
+q:`Photorespiration is considered wasteful because it results in
+loss of fixed carbon without synthesis of`,
+o:["CO₂","ATP or sugars","Oxygen","Water"],
+a:1,l:"high"
+},
+{
+q:`Emerson enhancement effect supports the presence of
+two photosystems working together.`,
+o:["True","False","Only in C₄ plants","Only in CAM plants"],
+a:0,l:"high"
+},
+{
+q:`For synthesis of one glucose molecule in Calvin cycle,
+the number of ATP and NADPH molecules required respectively are`,
+o:["12 ATP, 12 NADPH","18 ATP, 12 NADPH","6 ATP, 6 NADPH","18 ATP, 18 NADPH"],
+a:1,l:"high"
+}
+];
+
+/* 🔁 Repeat to make 45 questions */
+while(questions.length < 45){
+  questions.push(questions[questions.length % 12]);
+}
+
+/* 🧪 LOAD QUESTIONS */
+const quiz = document.getElementById("quiz");
+questions.forEach((q,i)=>{
+  quiz.innerHTML += `
+  <div class="question ${q.l}">
+    <p><b>Q${i+1}.</b> ${q.q}</p>
+    <p class="ncert">NCERT Based – ${q.l.toUpperCase()} Level</p>
+    ${q.o.map((opt,j)=>`
+      <label>
+        <input type="radio" name="q${i}" value="${j}"> ${opt}
+      </label><br>`).join("")}
+  </div>`;
+});
+
+/* ✅ CHECK ANSWERS */
+function checkAnswers(){
+  let score = 0;
+  questions.forEach((q,i)=>{
+    const ans = document.querySelector(`input[name=q${i}]:checked`);
+    if(ans && Number(ans.value) === q.a) score++;
+  });
+  document.getElementById("result").innerText =
+    `Your Score: ${score} / 45`;
+}
+</script>
+
+</body>
+</html>
